@@ -1,6 +1,8 @@
-import SchoenfeldRH.Explicit
-import SchoenfeldRH.ZeroSum.Bound
-import SchoenfeldRH.Large
+module
+
+public import SchoenfeldRH.Explicit
+public import SchoenfeldRH.ZeroSum.Bound
+public import SchoenfeldRH.Large
 
 /-!
 # RH implies Schoenfeld's bound for `x ≥ 30000`
@@ -8,6 +10,8 @@ import SchoenfeldRH.Large
 Assembly of the three analytic inputs: the smoothed explicit formulas (`SchoenfeldRH.Explicit`), the bound for the zero
 sum `zeroSumW` (`SchoenfeldRH.ZeroSum.Bound`), and the final inequality (`SchoenfeldRH.Large`).
 -/
+
+@[expose] public section
 
 namespace SchoenfeldRH
 

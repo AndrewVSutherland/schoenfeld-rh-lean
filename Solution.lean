@@ -1,4 +1,8 @@
-import SchoenfeldRH.Main
+module
+
+public import SchoenfeldRH.Main
+
+public section
 
 /-!
 # Solution: Schoenfeld's bound is equivalent to the Riemann hypothesis

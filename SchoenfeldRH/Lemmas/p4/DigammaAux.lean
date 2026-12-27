@@ -1,8 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Auxiliary lemmas for the digamma function (prover p4)
 -/
+
+@[expose] public section
 
 namespace SchoenfeldRH.P4
 

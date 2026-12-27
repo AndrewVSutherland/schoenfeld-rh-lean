@@ -1,11 +1,15 @@
-import SchoenfeldRH.Xi.Compat
-import SchoenfeldRH.ZeroSum.Defs
+module
+
+public import SchoenfeldRH.Xi.Compat
+public import SchoenfeldRH.ZeroSum.Defs
 
 /-!
 # Zeros of `ξ` under the Riemann hypothesis, and the Hadamard sum for `ξ'/ξ`
 
 `zeroSumW` is defined in `SchoenfeldRH/ZeroSum/Defs.lean`.
 -/
+
+@[expose] public section
 
 namespace SchoenfeldRH
 

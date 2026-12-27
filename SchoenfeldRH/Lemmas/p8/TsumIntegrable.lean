@@ -1,8 +1,12 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Integrability of a series of integrable functions with summable `L¹` norms
 -/
+
+@[expose] public section
 
 open MeasureTheory
 

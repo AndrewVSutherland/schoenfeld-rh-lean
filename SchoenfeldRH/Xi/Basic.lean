@@ -1,5 +1,7 @@
-import Mathlib
-import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZetaHadamard
+module
+
+public import Mathlib
+public import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZetaHadamard
 
 /-!
 # Riemann's entire function `ξ`: zeros and special values
@@ -8,6 +10,8 @@ import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZetaHadamard
 `Mathlib/Analysis/SpecialFunctions/CompletedXi.lean`, where it is shown to be entire and to satisfy
 `ξ(1 - s) = ξ(s)`. This file adds: its zeros lie in the open critical strip, and the values of `ξ'/ξ` at 0 and 1.
 -/
+
+@[expose] public section
 
 open Complex
 

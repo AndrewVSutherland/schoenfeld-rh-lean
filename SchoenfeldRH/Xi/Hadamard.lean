@@ -1,6 +1,8 @@
-import Mathlib
-import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZetaHadamard
-import PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorFiber
+module
+
+public import Mathlib
+public import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZetaHadamard
+public import PrimeNumberTheoremAnd.Mathlib.Analysis.Complex.DivisorFiber
 
 /-!
 # The partial-fraction expansion of `ξ'/ξ` over the zeros of `ξ`
@@ -10,6 +12,8 @@ formula for `logDeriv riemannXi` as a sum over `Complex.Hadamard.divisorZeroInde
 that lists each zero as often as its multiplicity. Here the sums are regrouped over the set of zeros, each zero
 weighted by its multiplicity `analyticOrderNatAt riemannXi ρ`.
 -/
+
+@[expose] public section
 
 open Complex
 

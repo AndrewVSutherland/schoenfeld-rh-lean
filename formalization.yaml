@@ -1,0 +1,220 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Schoenfeld's bound for ψ is equivalent to the Riemann hypothesis"
+  description: >-
+    A Lean 4 proof that Schoenfeld's explicit bound |ψ(x) - x| < √x (log x)² / (8π)
+    for all real x ≥ 73.2, where ψ is Chebyshev's function (Mathlib's Chebyshev.psi),
+    holds if and only if the Riemann hypothesis does (Mathlib's RiemannHypothesis).
+    The statement imports only Mathlib and makes no definition. The inequality is
+    the bound for ψ in Theorem 10 of Schoenfeld (1976), who proved it under the
+    Riemann hypothesis; that a bound of this strength implies the Riemann
+    hypothesis is classical. The formalization proves the equivalence and asserts
+    neither side. The direction from the Riemann hypothesis does not follow
+    Schoenfeld's proof. For x ≥ 30000 it uses a smoothed explicit formula with
+    Mellin kernel μ x^s / (s (s + μ)) and bounds the sum over the zeros through
+    the Hadamard product for ξ, by an identity for ξ'/ξ at real points; no
+    explicit zero-counting theorem is used. For 73.2 ≤ x ≤ 30000 it is one
+    kernel evaluation in exact natural-number arithmetic on lcm(1..n), without
+    native_decide. The converse derives ψ(x) - x = O(x^(1/2 + ε)) from the bound
+    and applies the converse theorem of the Lean project rh-prime-error. The
+    properties of ξ come from PrimeNumberTheoremAnd, included as source. Mathlib
+    is the only Lake dependency.
+  authors:
+    - "Andrew V. Sutherland"
+  responsible_maintainers:
+    - "Andrew V. Sutherland"
+  # Matches the root LICENSE. The two included third-party parts are Apache-2.0 as well; see THIRD_PARTY.md.
+  license: "Apache-2.0"
+
+# This repository contains the substantive proof development, not a thin wrapper.
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N05", "11M26"]
+
+sources:
+  - title: "Sharper bounds for the Chebyshev functions θ(x) and ψ(x). II"
+    authors: ["Lowell Schoenfeld"]
+    id: "https://doi.org/10.1090/S0025-5718-1976-0457374-X"
+    location: "Mathematics of Computation 30 (1976), pp. 337–360, Theorem 10, the inequality for ψ"
+    type: paper
+    relationship: independently-proves
+    author_endorsement: "n/a"
+    note: >-
+      Schoenfeld proves that the Riemann hypothesis implies
+      |ψ(x) - x| < √x log² x / (8π) for x ≥ 73.2. The Lean proof reaches the same
+      inequality, with the same constant and threshold, by another argument,
+      described in README.md; Schoenfeld's own proof is not formalized. The
+      inequalities of the same theorem and of its corollary for θ(x) and for
+      π(x) - li(x) are not part of this formalization.
+  - title: "A bound ψ(x) - x = O(x^(1/2 + ε)) for every ε > 0 implies the Riemann hypothesis"
+    type: folklore
+    relationship: formalizes
+    note: >-
+      The classical converse to von Koch's theorem. If the bound holds then
+      -ζ'/ζ(s) - s/(s - 1) = s ∫ from 1 to ∞ of (ψ(x) - x) x^(-s-1) dx continues
+      analytically to Re s > 1/2, so ζ has no zero there, and the functional
+      equation gives the rest. The Lean proof is the file RHPrimeError/Converse.lean
+      of rh-prime-error, listed under related_formalizations. It was not compared
+      with a particular textbook statement.
+  - title: "Sur la distribution des nombres premiers"
+    authors: ["Helge von Koch"]
+    location: "Acta Mathematica 24 (1901), pp. 159–182"
+    type: paper
+    relationship: background
+    note: >-
+      The theorem that the Riemann hypothesis implies ψ(x) = x + O(√x log² x).
+      Schoenfeld's inequality is an explicit form of it.
+
+related_formalizations:
+  - id: "https://github.com/AIOvernight/rh-prime-error/tree/c55887da891944dc9f9cc42de53b2216744e746b"
+    relationship: builds-on
+    note: >-
+      A Lean proof that RH is equivalent to ψ(x) = x + O(x^(1/2 + ε)) for every
+      ε > 0, without explicit constants (Apache-2.0). Its file
+      RHPrimeError/Converse.lean is included as SchoenfeldRH/Converse/PsiBigO.lean
+      and supplies the direction from the bound to RH. The only changes are a
+      provenance comment and the module framing; THIRD_PARTY.md gives a command
+      that recovers the original file.
+  - id: "https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/a4fb6989b07e9c76b511807ae93e33e25b820e9b"
+    relationship: builds-on
+    note: >-
+      62 modules are included byte-identical under PrimeNumberTheoremAnd/
+      (Apache-2.0): the entire function ξ, its order, its Hadamard factorization
+      and the digamma series. Hashes are in PrimeNumberTheoremAnd/UPSTREAM.md.
+      SchoenfeldRH/Xi/ derives from them what the proof needs.
+  - id: "https://github.com/senamakel/schoenfeld-rh/tree/0d24a0c5eac14301655ed2c65163404560e07892"
+    relationship: independent
+    note: >-
+      An earlier Lean development (24–25 November 2026, GPL-3.0) whose README
+      states that RH implies Schoenfeld's Theorem 10 and Corollary 1, for ψ, θ
+      and π - li, following Schoenfeld, with an explicit zero count and
+      computations evaluated by native_decide. That development was not built or
+      checked for this project. The proof here is a different one, proves the
+      equivalence for ψ only, and uses the three standard axioms. No file of
+      that repository is included. Agents that wrote the first version of this
+      project could read it, and an audit found one six-line passage adapted
+      from it; the passage was removed and proved again by an agent without
+      access to it. PROVENANCE.md and docs/cleanroom/ give the details.
+  - id: "https://github.com/senamakel/erdos-985/tree/9538edb73dc72c8fdc04b4e0df076c8930ee2fba"
+    relationship: other
+    note: >-
+      The first version of this project included 16 files of this repository,
+      which had no licence at that commit, and proofs adapted from them. All of
+      them were replaced: the proofs were written again from their statements by
+      agents without shell or network access, and the statements that remained
+      were then replaced by a new development on PrimeNumberTheoremAnd. No file
+      of it is included. PROVENANCE.md and docs/cleanroom/ give the details.
+  - id: "PALOMAR-2026-12-08-000064"
+    relationship: other
+    note: >-
+      A later registered formalization by Dominik Opwis (OEIS A091984,
+      https://github.com/Dominik-O22/oeis-a091984). It includes the files of this
+      proof and uses the direction from RH to the bound as an ingredient. The
+      equivalence is not among its compared theorems.
+  - id: "PALOMAR-2026-11-26-000056"
+    relationship: independent
+    note: >-
+      RHShortIntervals by Artur Flamandzki. According to its registry abstract it
+      proves that RH implies |ψ(x) - x| ≤ C x^(1/2 + δ) for large x, with an
+      unspecified constant. Not used here.
+
+status:
+  scope: >-
+    The sole comparison is schoenfeld_strict_bound_iff_riemannHypothesis: the
+    strict inequality for every real x ≥ 73.2 is equivalent to Mathlib's
+    RiemannHypothesis. Neither side is proved. The non-strict form of the
+    inequality is also proved equivalent to RH in SchoenfeldRH/Main.lean and is
+    not compared. Nothing is proved about θ(x) or about π(x) - li(x).
+  sorry_count: 0  # Proof development only; excludes the deliberate placeholder in Challenge.lean.
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "schoenfeld_strict_bound_iff_riemannHypothesis"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    Schoenfeld's theorem is the implication from RH to the inequality; the
+    compared statement is the equivalence. ψ is Mathlib's Chebyshev.psi, the sum
+    of the von Mangoldt function over the integers n with 0 < n ≤ ⌊x⌋. The
+    threshold is the real number 73.2 written as a decimal literal. Mathlib's
+    RiemannHypothesis says that a zero of riemannZeta other than -2, -4, … and
+    other than the point 1 has real part 1/2; riemannZeta takes a conventional
+    value at its pole. The threshold 73.2 is Schoenfeld's and is not claimed to
+    be sharp. The split at 30000 between the analytic argument and the finite
+    check is a choice of this proof.
+
+# Software dependencies are recorded separately from mathematical sources and earlier Lean work.
+dependencies:
+  lean: "leanprover/lean4:v4.35.0"
+  mathlib: "https://github.com/leanprover-community/mathlib4/tree/56a005855ea17e0b0958f73ec801ae140b0a1679"
+  notes: >-
+    Mathlib (tag v4.35.0) is the only direct Lake dependency; the manifest pins
+    its transitive dependencies. The PrimeNumberTheoremAnd modules and the
+    rh-prime-error file are included as source. The Challenge imports only
+    Mathlib.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Fable 5.2", "Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        November 2026. Claude Fable 5.2 designed the argument for x ≥ 30000,
+        checked it numerically, and led the formalization; Claude Fable 5.2 and
+        Claude Opus 5.5 agents wrote the Lean proofs. Nine Claude Opus 5.5
+        agents with file tools only, and no shell or network, wrote again the
+        proofs that had been taken from erdos-985. Claude Fable 5.2 then
+        replaced the remaining statements by SchoenfeldRH/Xi/ and moved the
+        project to Lean v4.35.0.
+    - method: agent
+      models: ["GPT-6.2 Astra"]
+      tool_setup: >-
+        Reviewed the first version and audited the provenance of the re-proof
+        (docs/cleanroom/AUDIT-D.md and AUDIT-D-p9.md).
+    - method: agent
+      models: ["Claude Fable 5.2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        December 2026. Put the 28 project files in Lean's module system, wrote
+        this file and PROVENANCE.md, revised the documentation and reran the
+        checks. No proof was changed.
+  notes: >-
+    Andrew V. Sutherland asked for the proof and directed the work. The
+    mathematics of the argument for x ≥ 30000 and all Lean code were produced by
+    the models named above. No Lean code has been reviewed line by line by a
+    human. Whether the argument for x ≥ 30000 appears in the literature has not
+    been established. This file does not report spend.
+
+review:
+  status: agent-reviewed
+  reviewers: ["GPT-6.2 Astra"]
+  notes: >-
+    The first version was reviewed by GPT-6.2 Astra agents, and the re-proof of
+    the parts taken from erdos-985 was audited for provenance by an independent
+    GPT-6.2 Astra agent; that audit is about the origin of the text, not about
+    the mathematics. For the present commit the project was built on Lean
+    v4.35.0, lake comparator --paranoid accepted the theorem with Lean's kernel
+    and the checkers bundled with the toolchain, and the import closure of the
+    theorem was replayed into an empty kernel environment. Commands are in
+    VERIFY.md. Local checks are separate from any registry review; no human
+    review or approval is claimed.
+
+alignment:
+  statements:
+    - source: "Schoenfeld (1976), Theorem 10, the inequality for ψ, together with its classical converse"
+      lean: "schoenfeld_strict_bound_iff_riemannHypothesis"
+      module: "Solution"
+      status: "proved"
+      note: "The comparison is against Challenge.lean, which imports only Mathlib and makes no definition."
+
+acknowledgements: >-
+  Credits: the Mathlib contributors; the authors of PrimeNumberTheoremAnd, whose
+  modules on ξ, Hadamard factorization and the digamma series are included, with
+  their copyright headers; and the author of rh-prime-error for the converse.
+  THIRD_PARTY.md and NOTICE identify the included files.

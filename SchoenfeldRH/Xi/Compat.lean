@@ -1,6 +1,8 @@
-import SchoenfeldRH.Xi.Basic
-import SchoenfeldRH.Xi.Hadamard
-import SchoenfeldRH.Xi.LogDeriv
+module
+
+public import SchoenfeldRH.Xi.Basic
+public import SchoenfeldRH.Xi.Hadamard
+public import SchoenfeldRH.Xi.LogDeriv
 
 /-!
 # The facts about `ξ` in the form in which the rest of the proof uses them
@@ -8,6 +10,8 @@ import SchoenfeldRH.Xi.LogDeriv
 Restatements of the theorems of `SchoenfeldRH/Xi/{Basic,Hadamard,LogDeriv}.lean` with `logDeriv f s` written out
 as `deriv f s / f s`.
 -/
+
+@[expose] public section
 
 open Complex
 

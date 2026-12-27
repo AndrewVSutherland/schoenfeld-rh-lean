@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Helper lemmas for `SchoenfeldRH.Explicit.Kernel` (prover p6)
@@ -6,6 +8,8 @@ import Mathlib
 A Perron-type formula for the difference `1/(s+a) - 1/(s+b)` on a vertical line, obtained from
 Mathlib's Mellin inversion theorem, and some elementary estimates.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set
 

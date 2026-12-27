@@ -1,4 +1,6 @@
-import SchoenfeldRH.Xi.Basic
+module
+
+public import SchoenfeldRH.Xi.Basic
 
 /-!
 # The zero sum `W(B)`
@@ -9,6 +11,8 @@ zeros of `ζ`, with the same multiplicities.
 `zeroSumW B = Σ_ρ m_ρ / (|ρ| · |B + 1/2 - ρ|)`, the sum over the zeros `ρ` of `riemannXi` with multiplicity `m_ρ`.
 Under the Riemann hypothesis `ρ = 1/2 + iγ` and the summand is `m_ρ / √((1/4 + γ²)(B² + γ²))`.
 -/
+
+@[expose] public section
 
 namespace SchoenfeldRH
 

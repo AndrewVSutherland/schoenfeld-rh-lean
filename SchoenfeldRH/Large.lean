@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Contract F: the final inequality for `x ≥ 30000`
@@ -10,6 +12,8 @@ bound (Contract Z), taken as hypotheses on an abstract function `W`, we derive
 Only elementary numerics are used: `e` to nine decimals (`Real.exp_one_lt_d9`, `Real.exp_one_gt_d9`)
 and `π` to four decimals (`Real.pi_gt_d4`, `Real.pi_lt_d4`).
 -/
+
+@[expose] public section
 
 namespace SchoenfeldRH
 

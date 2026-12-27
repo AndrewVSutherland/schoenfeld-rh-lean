@@ -1,5 +1,7 @@
-import Mathlib
-import SchoenfeldRH.Lemmas.p6.Perron
+module
+
+public import Mathlib
+public import SchoenfeldRH.Lemmas.p6.Perron
 
 /-!
 # Vertical-line integrals for the kernel `μ y^s / (s (s + μ))`
@@ -7,6 +9,8 @@ import SchoenfeldRH.Lemmas.p6.Perron
 Statements only were specified; the proofs are to be written from Mathlib.
 All integrals are over `s = c + t i`, `t : ℝ`; `(1/2π) ∫ … dt` is `(1/2πi) ∫_{(c)} … ds`.
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set
 

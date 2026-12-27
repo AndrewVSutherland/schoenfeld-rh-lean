@@ -1,5 +1,7 @@
-import SchoenfeldRH.Small.Check
-import SchoenfeldRH.Small.Data
+module
+
+public import SchoenfeldRH.Small.Check
+public import SchoenfeldRH.Small.Data
 
 /-!
 # Schoenfeld's bound on the finite range `[73.2, 30000]`
@@ -12,6 +14,8 @@ kernel evaluation, `Small.walk_data` below, of the checker `Small.walk` on the 1
 exact arithmetic in `ℕ` only: it walks `n = 1, …, 30000`, keeping `lcm(1..n)` (so `ψ(n) = log lcm(1..n)`
 is known exactly), and checks two integer inequalities per interval.
 -/
+
+@[expose] public section
 
 namespace SchoenfeldRH
 

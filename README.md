@@ -19,7 +19,10 @@ This repository proves an equivalence. It proves neither the Riemann hypothesis 
   in this repository.
 - **`lake comparator --paranoid` accepts it**: Lean's kernel and the five external checkers bundled with the
   toolchain (leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron) accept the theorem. Commands and expected
-  output: [VERIFY.md](VERIFY.md). Logs of runs on this repository: <https://math.mit.edu/~drew/shortgrh/>.
+  output: [VERIFY.md](VERIFY.md). The logs at <https://math.mit.edu/~drew/shortgrh/> are of runs on commit `0e52d7b`,
+  made before the files were put in Lean's module system; the checks were repeated on the present sources.
+- **Every Lean file is a module** (Lean's module system). Sources, earlier Lean work and the way the proof was
+  produced are recorded in [formalization.yaml](formalization.yaml) and [PROVENANCE.md](PROVENANCE.md).
 - **Licence: Apache-2.0** throughout. See [Licensing](#licensing).
 
 ## How the proof goes
@@ -27,7 +30,8 @@ This repository proves an equivalence. It proves neither the Riemann hypothesis 
 **Bound ⟹ RH** (`SchoenfeldRH/Converse*.lean`). The bound gives ψ(x) − x = O(x^(1/2+ε)) for every ε > 0; then
 −ζ′/ζ(s) − s/(s−1) continues analytically to Re s > 1/2, so ζ has no zeros there, and the functional equation gives
 Mathlib's `RiemannHypothesis`. The analytic part is `RHPrimeError/Converse.lean` from
-[AIOvernight/rh-prime-error](https://github.com/AIOvernight/rh-prime-error) @ `c55887da` (Apache-2.0), unchanged.
+[AIOvernight/rh-prime-error](https://github.com/AIOvernight/rh-prime-error) @ `c55887da` (Apache-2.0), unchanged
+apart from the module framing.
 
 **RH ⟹ bound for x ≥ 30000** (`SchoenfeldRH/Xi/*`, `Explicit*`, `ZeroSum/*`, `Large.lean`, `LargeRH.lean`). The
 argument was designed for this project so that no explicit zero-counting theorem (Riemann–von Mangoldt with constants)
@@ -63,14 +67,15 @@ The threshold 73.2 is Schoenfeld's and is not sharp: in floating point the inequ
 | Path | Lines | Content | Origin |
 |---|---:|---|---|
 | `Challenge.lean`, `Solution.lean`, `comparator.json` | | the statement, its proof, the comparator configuration | this project |
-| `SchoenfeldRH/Xi/` | 403 | facts about ξ on top of PrimeNumberTheoremAnd | this project, written for Lean v4.35.0 (see Provenance) |
-| `SchoenfeldRH/Lemmas/`, `ZeroSum/{Basic,RealAxis}.lean`, `Explicit/*.lean` | 1,366 | digamma, Perron kernel, zeros of ξ under RH, the smoothed explicit formula | this project |
-| `SchoenfeldRH/Explicit.lean`, `ZeroSum/{Defs,Bound}.lean`, `Large.lean`, `LargeRH.lean` | 931 | the ψ inequalities from the explicit formula, the bound for W(B), the case x ≥ 30000 | this project |
-| `SchoenfeldRH/Small*.lean` | 527 | the range 73.2 ≤ x ≤ 30000 | this project |
-| `SchoenfeldRH/Converse.lean`, `Converse/PsiBigO.lean` | 421 | bound ⟹ RH | `PsiBigO.lean` (365 lines): rh-prime-error, Apache-2.0; the rest this project |
-| `SchoenfeldRH/Main.lean`, `Defs.lean` | 67 | assembly | this project |
+| `formalization.yaml`, `PROVENANCE.md`, `THIRD_PARTY.md` | | sources, earlier Lean work, how the proof was produced, third-party files | this project |
+| `SchoenfeldRH/Xi/` | 419 | facts about ξ on top of PrimeNumberTheoremAnd | this project, written for Lean v4.35.0 (see Provenance) |
+| `SchoenfeldRH/Lemmas/`, `ZeroSum/{Basic,RealAxis}.lean`, `Explicit/*.lean` | 1,384 | digamma, Perron kernel, zeros of ξ under RH, the smoothed explicit formula | this project |
+| `SchoenfeldRH/Explicit.lean`, `ZeroSum/{Defs,Bound}.lean`, `Large.lean`, `LargeRH.lean` | 954 | the ψ inequalities from the explicit formula, the bound for W(B), the case x ≥ 30000 | this project |
+| `SchoenfeldRH/Small*.lean` | 538 | the range 73.2 ≤ x ≤ 30000 | this project |
+| `SchoenfeldRH/Converse.lean`, `Converse/PsiBigO.lean` | 431 | bound ⟹ RH | `PsiBigO.lean` (371 lines): rh-prime-error, Apache-2.0; the rest this project |
+| `SchoenfeldRH/Main.lean`, `Defs.lean` | 75 | assembly | this project |
 | `PrimeNumberTheoremAnd/` | 15,195 | ξ, its order, Hadamard factorization, the digamma series (62 modules) | PrimeNumberTheoremAnd @ `a4fb6989`, byte-identical; Apache-2.0 |
-| `docs/cleanroom/` | | process documents of the first version (see Provenance) | |
+| `docs/cleanroom/` | | process documents of the first version (see [PROVENANCE.md](PROVENANCE.md)) | |
 
 ## Building and checking
 
@@ -84,12 +89,16 @@ lake comparator --paranoid         # needs bubblewrap and a non-root user; see V
 
 Written in November 2026 by AI agents (Claude Code Fable 5.2 and GPT 6.2 Astra) at the request of Andrew Sutherland. **None of the Lean code has been reviewed line by line by a human.**
 
+The full account is in [PROVENANCE.md](PROVENANCE.md): the two versions of the project, the earlier Lean work that
+was consulted, what was removed and proved again, and the port to Lean's module system in December 2026.
+
 ## Licensing
 
 Apache License 2.0 (`LICENSE`, `NOTICE`). Copyright 2026 Andrew V. Sutherland for the files written for this project.
 Two parts come from other Apache-2.0 projects and keep their authors' copyright headers:
 
 - `PrimeNumberTheoremAnd/`: from AlexKontorovich/PrimeNumberTheoremAnd, unmodified.
-- `SchoenfeldRH/Converse/PsiBigO.lean`: from AIOvernight/rh-prime-error, with a provenance comment prepended.
+- `SchoenfeldRH/Converse/PsiBigO.lean`: from AIOvernight/rh-prime-error, with a provenance comment and the module
+  framing added.
 
 See `THIRD_PARTY.md`.

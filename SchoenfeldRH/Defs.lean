@@ -1,13 +1,17 @@
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.NumberTheory.LSeries.RiemannZeta
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+module
+
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.NumberTheory.LSeries.RiemannZeta
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
 # Schoenfeld's explicit Chebyshev bound: statements
 
 `Chebyshev.psi` and `RiemannHypothesis` are Mathlib's.
 -/
+
+@[expose] public section
 
 namespace SchoenfeldRH
 

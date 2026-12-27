@@ -1,11 +1,15 @@
-import SchoenfeldRH.Xi.Compat
-import SchoenfeldRH.Lemmas.p4.DigammaAux
+module
+
+public import SchoenfeldRH.Xi.Compat
+public import SchoenfeldRH.Lemmas.p4.DigammaAux
 
 /-!
 # An upper bound for `ξ'/ξ` on the real axis
 
 One estimate, used by `SchoenfeldRH.ZeroSum.Bound`.
 -/
+
+@[expose] public section
 
 namespace SchoenfeldRH
 

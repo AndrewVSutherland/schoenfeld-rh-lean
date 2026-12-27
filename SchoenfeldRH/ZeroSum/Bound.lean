@@ -1,5 +1,7 @@
-import SchoenfeldRH.ZeroSum.Basic
-import SchoenfeldRH.ZeroSum.RealAxis
+module
+
+public import SchoenfeldRH.ZeroSum.Basic
+public import SchoenfeldRH.ZeroSum.RealAxis
 
 /-!
 # The bound `B · W(B) ≤ log²(B/π)/(2π) + 1/2` for `B ≥ 50` under RH (Contract Z)
@@ -21,6 +23,8 @@ finite partial sums and a monotonicity argument in place of the interchange of `
 
 The constant obtained is `(2/π)(3/(10 (1 - 9/B²)) + 7/18) < 0.44`; `zeroSumW_le_of_RH'` states it as `9/20`.
 -/
+
+@[expose] public section
 
 namespace SchoenfeldRH
 

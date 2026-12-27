@@ -5,17 +5,21 @@ PROVENANCE (vendored file)
   Original path     : RHPrimeError/Converse.lean
   Licence           : Apache-2.0 (see SchoenfeldRH/Converse/LICENSE, copied from the source repository)
   Toolchain         : Lean v4.35.0 / Mathlib 56a00585, the same as the source repository
-  Edits             : this provenance comment was prepended; nothing else.
-                      Everything after this comment is byte-identical to the original file.
+  Edits             : this provenance comment was prepended, and the file was put in Lean's module system:
+                      the line `module`, the word `public` before each of the seven imports, and the line
+                      `@[expose] public section` after the module docstring. Removing these gives the
+                      original file byte for byte (the command is in THIRD_PARTY.md).
   No statement, definition, proof or name was changed.
 -/
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.Normed.Module.Connected
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.NumberTheory.LSeries.Dirichlet
-import Mathlib.NumberTheory.LSeries.Nonvanishing
-import Mathlib.NumberTheory.LSeries.SumCoeff
+module
+
+public import Mathlib.Analysis.Analytic.Order
+public import Mathlib.Analysis.MellinTransform
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.NumberTheory.LSeries.Dirichlet
+public import Mathlib.NumberTheory.LSeries.Nonvanishing
+public import Mathlib.NumberTheory.LSeries.SumCoeff
 
 /-!
 # A square-root error term for `ψ` implies the Riemann Hypothesis
@@ -47,6 +51,8 @@ Write `E(x) = ψ(x) - x` and `H(s) = ∫ x in Ioi 1, E(x) * x ^ (-s - 1)`.
   then `RiemannHypothesis` holds.
 * `riemannHypothesis_of_chebyshev_psi_sub_isBigO`: the hypothesis implies `RiemannHypothesis`.
 -/
+
+@[expose] public section
 
 open Complex Set MeasureTheory Filter Topology Asymptotics
 open ArithmeticFunction (vonMangoldt)

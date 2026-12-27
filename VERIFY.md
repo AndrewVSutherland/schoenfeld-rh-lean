@@ -43,4 +43,6 @@ Lean default kernel accepts the solution
 Your solution is okay!
 ```
 
-The outputs of independent runs on this repository are published at <https://math.mit.edu/~drew/shortgrh/>.
+The outputs of independent runs on commit `0e52d7b`, made before the files were put in Lean's module system, are
+published at <https://math.mit.edu/~drew/shortgrh/>. The output of a run on the present sources is in
+`docs/verification/`.

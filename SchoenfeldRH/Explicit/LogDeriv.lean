@@ -1,11 +1,15 @@
-import SchoenfeldRH.Lemmas.p4.DigammaAux
-import SchoenfeldRH.ZeroSum.Basic
+module
+
+public import SchoenfeldRH.Lemmas.p4.DigammaAux
+public import SchoenfeldRH.ZeroSum.Basic
 
 /-!
 # The partial-fraction expansion of `-ζ'/ζ`
 
 `trivZero k = -2 (k + 1)` are the trivial zeros of `ζ`.
 -/
+
+@[expose] public section
 
 open Complex
 

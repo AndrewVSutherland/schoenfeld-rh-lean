@@ -1,11 +1,15 @@
-import SchoenfeldRH.Explicit.Weighted
-import SchoenfeldRH.Explicit.LogDeriv
-import SchoenfeldRH.Lemmas.p8.TsumIntegrable
+module
+
+public import SchoenfeldRH.Explicit.Weighted
+public import SchoenfeldRH.Explicit.LogDeriv
+public import SchoenfeldRH.Lemmas.p8.TsumIntegrable
 
 /-!
 # The smoothed explicit formula with kernel `μ x^s / (s (s + μ))`
 
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory ArithmeticFunction
 

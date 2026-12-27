@@ -1,6 +1,8 @@
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Real.Pi.Bounds
+module
+
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
 # The finite range: a kernel-friendly checker for `|ψ(x) - x| < √x log² x / (8π)`
@@ -38,6 +40,8 @@ The certificate is one closed term `walk dataEnd data 73 (lcmRun 73 73 1) = true
   consecutive `n`: one division `R = L mod (n₁ ⋯ n₃₂)`, then small numbers only (`incStep`).  A checker
   with a slow (bit-serial) bignum division pays one large division per batch instead of one per `n`.
 -/
+
+@[expose] public section
 
 namespace SchoenfeldRH.Small
 

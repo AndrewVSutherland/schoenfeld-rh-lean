@@ -1,5 +1,7 @@
-import Mathlib
-import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZetaHadamard
+module
+
+public import Mathlib
+public import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZetaHadamard
 
 /-!
 # `ζ'/ζ` in terms of `ξ'/ξ`, and a numerical bound
@@ -7,6 +9,8 @@ import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZetaHadamard
 For `Re s > 1`, `ξ(s) = s (s - 1) π^(-s/2) Γ(s/2) ζ(s) / 2`, hence
 `ζ'/ζ(s) = ξ'/ξ(s) - 1/s - 1/(s - 1) + (log π)/2 - ψ(s/2)/2` with `ψ = Γ'/Γ` (`Complex.digamma`).
 -/
+
+@[expose] public section
 
 open Complex
 

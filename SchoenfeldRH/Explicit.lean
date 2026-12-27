@@ -1,4 +1,6 @@
-import SchoenfeldRH.Explicit.Formula
+module
+
+public import SchoenfeldRH.Explicit.Formula
 
 /-!
 # The two `ψ` inequalities under the Riemann hypothesis (Contract E)
@@ -17,6 +19,8 @@ Both follow from the smoothed explicit formula `Explicit.explicit_formula_mu`:
   cancels all terms carrying `x^λ`:
   `ψ(x) ≤ λx/(λ−1) − log 2π − Σ_ρ m_ρ λ x^ρ/(ρ(λ−ρ)) − Σ_k λ x^(−2k)/((−2k)(λ+2k))`.
 -/
+
+@[expose] public section
 
 open Complex ArithmeticFunction
 

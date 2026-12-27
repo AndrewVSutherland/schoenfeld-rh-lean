@@ -1,7 +1,9 @@
-import SchoenfeldRH.Defs
-import SchoenfeldRH.Converse
-import SchoenfeldRH.LargeRH
-import SchoenfeldRH.Small
+module
+
+public import SchoenfeldRH.Defs
+public import SchoenfeldRH.Converse
+public import SchoenfeldRH.LargeRH
+public import SchoenfeldRH.Small
 
 /-!
 # Schoenfeld's bound `|ψ(x) - x| ≤ √x (log x)² / (8π)` for `x ≥ 73.2` is equivalent to the Riemann hypothesis
@@ -14,9 +16,11 @@ Forward direction: for `x ≥ 30000`, `schoenfeld_large_of_RH` (smoothed explici
 `μ x^s / (s (s + μ))`, the zero sum `zeroSumW` bounded through the Poisson-kernel identity for `ξ'/ξ`; no zero counting);
 for `73.2 ≤ x ≤ 30000`, `schoenfeld_small` (one kernel-checked walk in exact natural-number arithmetic).
 Converse: `riemannHypothesis_of_schoenfeldBound`.
-The only Lake dependency is Mathlib; the vendored library `Vendor` (Hadamard factorization, Apache-2.0) lives in this
-repository.
+The only Lake dependency is Mathlib; the vendored PrimeNumberTheoremAnd modules (Hadamard factorization, Apache-2.0)
+are in this repository.
 -/
+
+@[expose] public section
 
 namespace SchoenfeldRH
 

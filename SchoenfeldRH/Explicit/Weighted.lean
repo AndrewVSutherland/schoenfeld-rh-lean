@@ -1,9 +1,13 @@
-import SchoenfeldRH.Explicit.Kernel
+module
+
+public import SchoenfeldRH.Explicit.Kernel
 
 /-!
 # Perron's formula with the weight `1 - (n/N)^μ` for a Dirichlet series
 
 -/
+
+@[expose] public section
 
 open Complex MeasureTheory Set Filter
 

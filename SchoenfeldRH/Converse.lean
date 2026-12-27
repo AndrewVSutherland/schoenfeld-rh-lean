@@ -1,6 +1,8 @@
-import SchoenfeldRH.Defs
-import SchoenfeldRH.Converse.PsiBigO
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import SchoenfeldRH.Defs
+public import SchoenfeldRH.Converse.PsiBigO
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 
 /-!
 # Schoenfeld's bound implies the Riemann Hypothesis
@@ -16,6 +18,8 @@ theorem `riemannHypothesis_of_chebyshev_psi_sub_isBigO` (ported in
 * `SchoenfeldRH.riemannHypothesis_of_schoenfeldBound`: `SchoenfeldBound → RiemannHypothesis`.
 * `SchoenfeldRH.riemannHypothesis_of_schoenfeldBoundStrict`: the same for the strict bound.
 -/
+
+@[expose] public section
 
 open Filter Asymptotics
 

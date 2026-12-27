@@ -11,6 +11,6 @@ with their original copyright headers:
   SchoenfeldRH/Converse/PsiBigO.lean
                            from https://github.com/AIOvernight/rh-prime-error
                            (commit c55887da891944dc9f9cc42de53b2216744e746b, file RHPrimeError/Converse.lean),
-                           with a provenance comment prepended
+                           with a provenance comment prepended and the Lean module framing added
 
 See THIRD_PARTY.md for details.
